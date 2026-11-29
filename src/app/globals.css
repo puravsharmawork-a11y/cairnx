@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:#FBFBF8; --surface:#FFFFFF; --soft:#F3F2EC; --line:#E7E5DC;
+  --ink:#1F1E1B; --dim:#8C8980; --lime:#C6F24E; --forest:#1B4D3E; --leaf:#1B4D3E;
+  --coral:#F0624D; --sky:#5B9BEA; --amber:#F2B33D; --wave-a:#A9A9A3; --wave-b:#74746C;
+  --nav-bg: linear-gradient(110deg, rgba(255,255,255,.8), rgba(198,242,78,.30) 55%, rgba(255,255,255,.75));
+  --nav-edge: rgba(255,255,255,.9);
+}
+:root[data-theme="dark"] {
+  --bg:#12130F; --surface:#1A1C17; --soft:#22251E; --line:#2D3128;
+  --ink:#F4F3EC; --dim:#8A8E82; --leaf:#A6DD8A; --forest:#A6DD8A;
+  --wave-a:#E6E6DE; --wave-b:#9A9A92;
+  --nav-bg: linear-gradient(110deg, rgba(34,37,30,.8), rgba(198,242,78,.16) 55%, rgba(34,37,30,.75));
+  --nav-edge: rgba(255,255,255,.12);
+}
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { background: var(--bg); color: var(--ink); font-family: 'Figtree Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1,h2,h3,.font-display { font-family: 'Fraunces Variable', Georgia, serif; letter-spacing: -0.02em; font-weight: 600; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Squircles: true superellipse corners where supported, rounded fallback elsewhere */
+.sq-sm { border-radius: 16px; } .sq { border-radius: 28px; } .sq-lg { border-radius: 44px; }
+@supports (corner-shape: squircle) {
+  .sq-sm, .sq, .sq-lg, .sq-pill { corner-shape: squircle; }
+  .sq-sm { border-radius: 22px; } .sq { border-radius: 40px; } .sq-lg { border-radius: 64px; }
+}
+
+.bubble { display:inline-flex; align-items:center; justify-content:center; width:.62em; height:.62em; border-radius:999px;
+  vertical-align:.14em; margin:0 .08em; background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border:1px solid var(--line); box-shadow: 0 6px 18px -6px rgba(15,21,18,.25), inset 0 1px 0 rgba(255,255,255,.6); backdrop-filter: blur(6px); }
+.bubble svg { width:50%; height:50%; }
+
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display:flex; width:max-content; animation: slide 38s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.draw { stroke-dasharray: var(--len); animation: draw 1.6s .3s ease-out both; }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.tick-pop { animation: pop .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { .marquee-track, .draw, .tick-pop { animation: none; } html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion: reduce) { .faq-panel, .faq-plus { transition: none; } }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+details > summary { list-style: none; cursor: pointer; } details > summary::-webkit-details-marker { display:none; }
+details[open] .plus { transform: rotate(45deg); }
+
+.nav-glass { background: var(--nav-bg); border: 1px solid var(--nav-edge); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: 0 12px 34px -16px rgba(15,21,18,.45), inset 0 1px 0 rgba(255,255,255,.55); }
+.orb { filter: drop-shadow(0 12px 14px rgba(15,21,18,.28)); }
+
+/* theme switch: circular reveal from the top-right corner */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; } ::view-transition-new(root) { z-index: 2; }
+
+/* marquees: pause on hover, per-strip speed */
+.marquee-track { animation-duration: var(--dur, 38s); }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+
+/* pace slider */
+.pace-range { -webkit-appearance: none; appearance: none; width: 100%; height: 40px; background: transparent; cursor: grab; }
+.pace-range:active { cursor: grabbing; }
+.pace-range::-webkit-slider-runnable-track { height: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, transparent var(--p), var(--soft) var(--p)), linear-gradient(90deg, #F0624D, #F2B33D 42%, #C6F24E 72%, #4FBF7A); box-shadow: inset 0 1px 3px rgba(0,0,0,.12); }
+.pace-range::-moz-range-track { height: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, transparent var(--p), var(--soft) var(--p)), linear-gradient(90deg, #F0624D, #F2B33D 42%, #C6F24E 72%, #4FBF7A); }
+.pace-range::-webkit-slider-thumb { -webkit-appearance: none; height: 30px; width: 30px; margin-top: -8px; border-radius: 50%; background: #fff; border: 0;
+  box-shadow: 0 4px 14px -2px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); transition: transform .18s ease; }
+.pace-range::-moz-range-thumb { height: 24px; width: 24px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 4px 14px -2px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); }
+.pace-range:hover::-webkit-slider-thumb { transform: scale(1.08); } .pace-range:active::-webkit-slider-thumb { transform: scale(1.2); }
+
+/* steps: a lime gradient travels along each card's border, card to card */
+.step-card { border: 1.5px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(var(--line), var(--line)) border-box; transition: box-shadow .5s; }
+.step-card.lit { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(var(--lime), var(--lime)) border-box; box-shadow: 0 10px 30px -18px rgba(150,200,30,.6); }
+.step-card.sweep { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--lime) 0%, var(--lime) 38%, var(--line) 62%, var(--line) 100%) border-box;
+  background-size: 100% 100%, 260% 100%; animation: sweep 1.3s cubic-bezier(.45,0,.25,1) forwards; }
+@keyframes sweep { from { background-position: 0 0, 100% 0; } to { background-position: 0 0, 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .step-card.sweep { animation: none; background-position: 0 0, 0% 0; } }
